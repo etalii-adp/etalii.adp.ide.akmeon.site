@@ -59,7 +59,7 @@ jobs:
       - if: steps.find.outputs.run != ''
         name: Build the site
         working-directory: akmeon
-        run: npm ci && npm run build && npm run check:links
+        run: npm ci && npx playwright install --with-deps chromium && npm run build && npm run check:links
       - if: steps.find.outputs.run != ''
         name: Put the publication together and check its addresses
         run: node assemble.mjs
