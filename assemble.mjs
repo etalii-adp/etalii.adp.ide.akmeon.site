@@ -49,7 +49,7 @@ if (!existsSync(join(built, 'index.html'))) {
 const languages = JSON.parse(readFileSync(join(akmeon, 'src', 'content', 'reference', 'languages.json'), 'utf8'));
 const languageList = Array.isArray(languages) ? languages : languages.languages;
 const languageIds = languageList.map(language => language.id);
-/* a language that moved into another (DEDL into DISL) publishes no schema of its own */
+/* a language that moved into another publishes no schema of its own */
 const publishedIds = languageList.filter(language => language.publish !== false).map(language => language.id);
 
 rmSync(out, { recursive: true, force: true });
