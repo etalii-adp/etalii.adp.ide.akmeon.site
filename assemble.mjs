@@ -47,7 +47,10 @@ if (!existsSync(join(built, 'index.html'))) {
 
 /* the languages the reference publishes, from the site's own list */
 const languages = JSON.parse(readFileSync(join(akmeon, 'src', 'content', 'reference', 'languages.json'), 'utf8'));
-const languageIds = (Array.isArray(languages) ? languages : languages.languages).map(language => language.id);
+const languageList = Array.isArray(languages) ? languages : languages.languages;
+const languageIds = languageList.map(language => language.id);
+/* a language that moved into another (DEDL into DISL) publishes no schema of its own */
+const publishedIds = languageList.filter(language => language.publish !== false).map(language => language.id);
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -69,7 +72,7 @@ for (const path of required) {
   if (!existsSync(file) || statSync(file).size === 0) problems.push(`/${path} is missing or empty`);
 }
 /* every language publishes at least one schema at /<language>/schema/<version>/<file> (FR-033) */
-for (const id of languageIds) {
+for (const id of publishedIds) {
   const folder = join(out, id, 'schema');
   const schemas = existsSync(folder) ? files(folder).filter(path => path.endsWith('.json')) : [];
   if (!schemas.length) problems.push(`/${id}/schema/ holds no schema`);
