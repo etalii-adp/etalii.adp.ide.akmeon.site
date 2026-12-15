@@ -60,6 +60,13 @@ if (existsSync(join(out, 'CNAME'))) {
   process.exit(1);
 }
 cpSync(join(here, 'CNAME'), join(out, 'CNAME'));
+/* the IndexNow key, at the root of the host (etalii.adp spec 118, FR-020, FR-021) */
+const KEY = '93d88117416318240588b2ebb1c09a41.txt';
+if (!existsSync(join(here, KEY)) || existsSync(join(out, KEY))) {
+  console.error(`The IndexNow key ${KEY} is missing here, or the built site has one of its own.`);
+  process.exit(1);
+}
+cpSync(join(here, KEY), join(out, KEY));
 writeFileSync(
   join(out, 'version.json'),
   JSON.stringify({ akmeon: commitOf(akmeon, 'COMMIT_AKMEON'), site: commitOf(here, 'COMMIT_SITE'), built: new Date().toISOString() }, null, 2) + '\n',
