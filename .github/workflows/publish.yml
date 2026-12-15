@@ -81,3 +81,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # After publishing, tell the search engines that take part in IndexNow which pages akmeon.net has (etalii.adp spec 118,
+  # FR-022). A failed request is a warning, never a failed publication (FR-023).
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Announce the pages
+        run: node indexnow.mjs --key 93d88117416318240588b2ebb1c09a41.txt --sitemap https://akmeon.net/sitemap-index.xml
